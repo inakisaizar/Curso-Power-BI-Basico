@@ -1,6 +1,6 @@
 # 2. Power Query: preparar los datos
 
-**En este capítulo:** para qué preparamos los datos, cómo se organiza el Editor de Power Query, cómo conectar con los orígenes más habituales, las transformaciones que más vas a usar y, al final, un proyecto en el que construyes las tablas de hechos y dimensiones de un modelo de ventas real.
+**En este capítulo:** para qué preparamos los datos, cómo se organiza el Editor de Power Query, cómo conectar con los orígenes más habituales, las transformaciones que más vas a usar, un ejercicio para hacer por tu cuenta y, al final, un proyecto en el que construyes las tablas de hechos y dimensiones de un modelo de ventas real.
 
 **Carpeta de trabajo:** `C:\Curso-Power-BI-Basico-main\Ejercicios Power Query\`. Cada archivo de ejercicio incluye una hoja `LEER_PRIMERO` con el enunciado.
 
@@ -383,7 +383,23 @@ Fíjate en la combinación anterior: algunas filas tienen `NombreCliente` vacío
 
 ---
 
-## 2.7 Proyecto: prepara el modelo de ventas
+## 2.7 Ejercicio autónomo: limpia los datos de una conservera
+
+**Archivo:** `C:\Curso-Power-BI-Basico-main\Ejercicios Power Query\PQ Ejercicio autonomo\PowerQuery_Ejercicio_Autonomo.xlsx`
+
+Hasta ahora has hecho cada transformación con instrucciones paso a paso. En este ejercicio trabajas **por tu cuenta**: el enunciado dice qué resultado quieres conseguir, pero no qué botones pulsar. Decidir qué transformación usar en cada caso es justo lo que harás con los datos de tu empresa. El profesor está para revisar tu trabajo y para ayudarte si te atascas.
+
+**El caso:** Itsasbide Kontserbak, una conservera ficticia, cambió de programa de gestión en abril. Las ventas del primer trimestre salen del programa antiguo, como un listado tipo informe; las del segundo, del programa nuevo, con otra estructura. Además tiene un listado de clientes juntado desde tres fuentes, un listado de productos y los objetivos de venta por familia y mes.
+
+**Qué tienes que entregar:** cuatro consultas listas para el modelo: `Ventas`, `Clientes`, `Productos` y `Objetivos`. El enunciado completo, las tareas y las cifras para comprobar tu resultado están en la hoja `LEER_PRIMERO` del archivo.
+
+**Vas a necesitar** casi todo lo que has visto en este capítulo: quitar filas, rellenar hacia abajo, reemplazar valores, tipos de dato, formato de texto, dividir y extraer, quitar duplicados, anular dinamización, columnas personalizada y condicional, anexar y combinar.
+
+> **Antes de pedir ayuda:** haz clic en cada paso aplicado y mira dónde aparecen las filas o los valores que no esperabas. Revisa la calidad de columna y compara tus cifras con las de la hoja `LEER_PRIMERO`. Encontrar el fallo es parte del ejercicio.
+
+---
+
+## 2.8 Proyecto: prepara el modelo de ventas
 
 **Archivo:** `C:\Curso-Power-BI-Basico-main\Proyecto Modelo de Ventas\BD_Ventas.xlsx`
 
@@ -470,7 +486,7 @@ Las líneas de albarán tienen el producto, la cantidad y el importe, pero no la
 
 ---
 
-## 2.8 Buenas prácticas
+## 2.9 Buenas prácticas
 
 - **Conecta a tablas**, no a hojas, siempre que puedas.
 - **Elige columnas y filtra filas lo antes posible.** Cuanto menos traigas, más rápido se actualiza.
@@ -482,7 +498,7 @@ Las líneas de albarán tienen el producto, la cantidad y el importe, pero no la
 
 ---
 
-## 2.9 Repaso
+## 2.10 Repaso
 
 | Necesito... | Herramienta |
 |---|---|
