@@ -1,6 +1,6 @@
 # 5. Visualización
 
-**En este capítulo:** cómo elegir el objeto visual adecuado para cada pregunta, cómo construir una página de inicio con los indicadores principales, cómo crear una página de detalle a la que se llega con un clic, cómo cambiar lo que se ve con marcadores y botones, cómo dejar que el usuario elija el campo de un gráfico con un parámetro de campo, cómo enseñar más información al pasar el ratón con un tooltip y cómo hacer cálculos dentro de un objeto visual con los cálculos visuales.
+**En este capítulo:** cómo elegir el objeto visual adecuado para cada pregunta, cómo construir una página de inicio con los indicadores principales, cómo crear una página de detalle a la que se llega con un clic, cómo enseñar más información al pasar el ratón con un tooltip, cómo cambiar lo que se ve con marcadores y botones, cómo dejar que el usuario elija el campo de un gráfico con un parámetro de campo y cómo hacer cálculos dentro de un objeto visual con los cálculos visuales.
 
 **Punto de partida:** `Mi_Modelo_Ventas.pbix`, tal como lo dejaste al final del capítulo 4. Si no lo terminaste, abre `C:\Curso-Power-BI-Basico-main\Proyecto Modelo de Ventas\Checkpoint_Cap4_DAX.pbix` y guárdalo con el nombre `Mi_Modelo_Ventas.pbix`.
 
@@ -92,18 +92,50 @@ Guarda `Mi_Modelo_Ventas.pbix`.
 
 ---
 
-## 5.4 Marcadores y botones
+## 5.4 Tooltips: más información al pasar el ratón
+
+Al pasar el ratón por una barra, Power BI muestra un pequeño cuadro con el valor: es el **tooltip** (en Power BI Desktop, *información sobre herramientas*). Por defecto solo enseña el campo y la cifra. Se puede sustituir por una **página de tooltip**: una página pequeña, diseñada por ti, que aparece filtrada por el elemento que tiene el ratón encima.
+
+### Ejercicio 5.4.a · Crear la página de tooltip
+
+1. Añade una página nueva y llámala `Tooltip familia`.
+2. Con la página seleccionada (haz clic en una zona vacía del lienzo), abre el panel **Formato** de la página:
+   - En **Información de la página**, activa **Permitir el uso como información sobre herramientas**.
+   - En **Configuración del lienzo**, elige el tipo **Información sobre herramientas**. La página se queda en un tamaño pequeño, de unos 320 × 240 píxeles.
+3. Construye la página, sin llenarla demasiado:
+   - Tarjetas con `Ventas`, `% Margen` y `% Var. Ventas`.
+   - Un **Gráfico de barras** pequeño con `Cliente` en el **Eje Y** y `Ventas` en el **Eje X**.
+4. Deja solo los 5 mejores clientes. En el panel **Filtros**, despliega el filtro de `Cliente` en ese gráfico:
+   - **Tipo de filtro:** **N superior**.
+   - **Mostrar elementos:** **Superior**, **5**.
+   - **Por valor:** arrastra `Ventas`.
+   - Pulsa **Aplicar filtro**.
+5. Oculta la página: clic derecho en la pestaña > **Ocultar página**. El usuario no necesita verla como página normal.
+
+### Ejercicio 5.4.b · Asignarla a un gráfico
+
+1. Vuelve a `Inicio` y selecciona el gráfico de barras del ranking de familias.
+2. En **Formato > General > Información sobre herramientas**, elige el tipo **Página de informe** y, en **Página**, `Tooltip familia`.
+3. Pasa el ratón por la barra de CERVEBEL. Aparece tu página, filtrada por esa familia: sus ventas, su margen, su variación y sus 5 mejores clientes.
+
+Funciona por el mismo mecanismo de siempre: la barra que tiene el ratón encima filtra la página de tooltip, igual que un clic filtra el resto de la página.
+
+> Fíjate en que el tooltip también respeta las segmentaciones de `Inicio`. Si eliges 2025, el tooltip muestra 2025.
+
+---
+
+## 5.5 Marcadores y botones
 
 Un **marcador** guarda cómo está una página en un momento dado: qué objetos visuales se ven y cuáles están ocultos. Un **botón** aplica ese marcador con un clic. Juntos sirven para que una misma zona de la página muestre cosas distintas, por ejemplo un gráfico o una tabla, sin llenar la página de objetos visuales.
 
-### Ejercicio 5.4.a · Preparar los dos objetos visuales
+### Ejercicio 5.5.a · Preparar los dos objetos visuales
 
 1. En `Inicio`, inserta una **Matriz** con `Mes nombre` en **Filas** y `Ventas`, `Ventas AA` y `% Var. Ventas` en **Valores**.
 2. Dale el mismo tamaño que el gráfico de líneas del ejercicio 5.2.c y colócala exactamente encima.
 3. Abre en la cinta **Ver** los paneles **Selección** y **Marcadores**.
 4. En el panel **Selección** aparecen todos los objetos visuales de la página. Haz doble clic en el nombre del gráfico de líneas y llámalo `Gráfico evolución`. Llama a la matriz nueva `Tabla evolución`. Así sabrás cuál es cuál.
 
-### Ejercicio 5.4.b · Crear los marcadores
+### Ejercicio 5.5.b · Crear los marcadores
 
 1. En el panel **Selección**, oculta `Tabla evolución` con el icono del ojo. Se ve solo el gráfico.
 2. En el panel **Marcadores**, pulsa **Agregar**. Haz doble clic en el marcador creado y llámalo `Ver gráfico`.
@@ -115,7 +147,7 @@ Un **marcador** guarda cómo está una página en un momento dado: qué objetos 
 
 > Si más adelante cambias la página, déjala como la quieres y pulsa **...** > **Actualizar** en el marcador. Si no lo haces, el marcador sigue aplicando el estado antiguo.
 
-### Ejercicio 5.4.c · Los botones
+### Ejercicio 5.5.c · Los botones
 
 1. **Insertar > Botones > En blanco**.
 2. En el formato del botón, activa **Acción**. En **Tipo** elige **Marcador** y en **Marcador** elige `Ver gráfico`.
@@ -128,11 +160,11 @@ Un **marcador** guarda cómo está una página en un momento dado: qué objetos 
 
 ---
 
-## 5.5 Parámetro de campo
+## 5.6 Parámetro de campo
 
 El ranking del ejercicio 5.2.d muestra las ventas por familia. Si alguien quiere verlas por cliente, por provincia o por ruta, no hace falta un gráfico para cada cosa. Un **parámetro de campo** es una pequeña tabla con una lista de campos: el usuario elige uno en una segmentación y el gráfico cambia de campo.
 
-### Ejercicio 5.5.a · Crear el parámetro de campo
+### Ejercicio 5.6.a · Crear el parámetro de campo
 
 1. En la cinta **Modelado**, elige **Nuevo parámetro > Campos**.
 2. En **Nombre**, escribe `Ver por`.
@@ -143,7 +175,7 @@ Power BI crea una tabla nueva, `Ver por`, y una segmentación con los cuatro cam
 
 > Si en tu versión de Power BI Desktop no aparece **Nuevo parámetro > Campos**, revisa **Archivo > Opciones y configuración > Opciones > Características en versión preliminar** y activa **Parámetros de campo**.
 
-### Ejercicio 5.5.b · Usarlo en el gráfico
+### Ejercicio 5.6.b · Usarlo en el gráfico
 
 1. Copia el gráfico de barras del ranking de familias (**Ctrl + C**, **Ctrl + V**) y coloca la copia al lado.
 2. En la copia, quita `Familia` del **Eje Y** y arrastra en su lugar el campo `Ver por` de la tabla `Ver por`.
@@ -151,7 +183,7 @@ Power BI crea una tabla nueva, `Ver por`, y una segmentación con los cuatro cam
 4. En la segmentación, elige `Cliente`, después `Ruta`. El gráfico cambia de campo.
 5. En el formato de la segmentación, en **Configuración de la segmentación > Selección**, activa **Selección única**, para que el usuario elija un solo campo cada vez.
 
-### Ejercicio 5.5.c · Cambiar los nombres que se ven
+### Ejercicio 5.6.c · Cambiar los nombres que se ven
 
 Selecciona la tabla `Ver por` en el panel **Datos**. En la barra de fórmulas verás algo parecido a esto:
 
@@ -169,38 +201,6 @@ Cada línea es una opción de la segmentación: el texto que se ve, el campo al 
 > Un parámetro de campo también puede contener **medidas**. Por ejemplo, uno con `Ventas`, `Margen` y `Presupuesto` deja elegir qué cifra muestra el gráfico. Se crea igual, marcando medidas en lugar de columnas.
 
 Guarda `Mi_Modelo_Ventas.pbix`.
-
----
-
-## 5.6 Tooltips: más información al pasar el ratón
-
-Al pasar el ratón por una barra, Power BI muestra un pequeño cuadro con el valor: es el **tooltip** (en Power BI Desktop, *información sobre herramientas*). Por defecto solo enseña el campo y la cifra. Se puede sustituir por una **página de tooltip**: una página pequeña, diseñada por ti, que aparece filtrada por el elemento que tiene el ratón encima.
-
-### Ejercicio 5.6.a · Crear la página de tooltip
-
-1. Añade una página nueva y llámala `Tooltip familia`.
-2. Con la página seleccionada (haz clic en una zona vacía del lienzo), abre el panel **Formato** de la página:
-   - En **Información de la página**, activa **Permitir el uso como información sobre herramientas**.
-   - En **Configuración del lienzo**, elige el tipo **Información sobre herramientas**. La página se queda en un tamaño pequeño, de unos 320 × 240 píxeles.
-3. Construye la página, sin llenarla demasiado:
-   - Tarjetas con `Ventas`, `% Margen` y `% Var. Ventas`.
-   - Un **Gráfico de barras** pequeño con `Cliente` en el **Eje Y** y `Ventas` en el **Eje X**.
-4. Deja solo los 5 mejores clientes. En el panel **Filtros**, despliega el filtro de `Cliente` en ese gráfico:
-   - **Tipo de filtro:** **N superior**.
-   - **Mostrar elementos:** **Superior**, **5**.
-   - **Por valor:** arrastra `Ventas`.
-   - Pulsa **Aplicar filtro**.
-5. Oculta la página: clic derecho en la pestaña > **Ocultar página**. El usuario no necesita verla como página normal.
-
-### Ejercicio 5.6.b · Asignarla a un gráfico
-
-1. Vuelve a `Inicio` y selecciona el gráfico de barras del ranking de familias.
-2. En **Formato > General > Información sobre herramientas**, elige el tipo **Página de informe** y, en **Página**, `Tooltip familia`.
-3. Pasa el ratón por la barra de CERVEBEL. Aparece tu página, filtrada por esa familia: sus ventas, su margen, su variación y sus 5 mejores clientes.
-
-Funciona por el mismo mecanismo de siempre: la barra que tiene el ratón encima filtra la página de tooltip, igual que un clic filtra el resto de la página.
-
-> Fíjate en que el tooltip también respeta las segmentaciones de `Inicio`. Si eliges 2025, el tooltip muestra 2025.
 
 ---
 
@@ -267,9 +267,9 @@ Guarda `Mi_Modelo_Ventas.pbix`.
 | Dejar elegir al usuario | **Segmentación** |
 | Que un gráfico no filtre a otro | **Formato > Editar interacciones** |
 | Saltar al detalle de un elemento | **Obtener detalles** |
+| Enseñar más detalle al pasar el ratón | **Página de tooltip**, asignada en **Formato > General > Información sobre herramientas** |
 | Alternar lo que se ve en una zona de la página | **Marcadores** (con **Datos** desmarcado) y **botones** con acción Marcador |
 | Que el usuario elija el campo de un gráfico | **Modelado > Nuevo parámetro > Campos** |
-| Enseñar más detalle al pasar el ratón | **Página de tooltip**, asignada en **Formato > General > Información sobre herramientas** |
 | Porcentaje del total, acumulado o media móvil en un objeto visual | **Nuevo cálculo visual** |
 
 **Lo que te llevas de este capítulo:** el informe es la parte visible, pero se apoya en todo lo anterior. Con un modelo bien hecho, cada objeto visual que añades funciona a la primera, y cada clic filtra todo el informe de forma coherente.
