@@ -92,18 +92,47 @@ Guarda `Mi_Modelo_Ventas.pbix`.
 
 ---
 
+## La página Análisis de rutas
+
+En los apartados 5.4 a 5.7 vas a construir, paso a paso, una página nueva: **Análisis de rutas**. Cada apartado le añade una técnica: un tooltip, marcadores y botones, un parámetro de campo y cálculos visuales. En clase la verás construir en directo; aquí tienes todos los pasos para repetirla en tu archivo. Después, en el 5.8, construirás tú solo una página de análisis de producto con las mismas técnicas.
+
+Así quedará la página al terminar el 5.7 (orientativo):
+
+```
++--------------------------------------------------------------+
+| Análisis de rutas               [Ejercicio]  [Mes]           |
++--------------+--------------+--------------+-----------------+
+| Ventas       | % Margen     | Nº clientes  | [Ver cifra]     |
++--------------+--------------+--------------+-----------------+
+|  Rutas (barras, con tooltip)               | Ranking rutas   |
+|                                            | % total y acum. |
++--------------------------------------------+-----------------+
+| [Evolución] [Detalle]                                        |
+|  Evolución mensual  /  Matriz Ruta x Mes                     |
++--------------------------------------------------------------+
+```
+
+---
+
 ## 5.4 Tooltips: más información al pasar el ratón
 
 Al pasar el ratón por una barra, Power BI muestra un pequeño cuadro con el valor: es el **tooltip** (en Power BI Desktop, *información sobre herramientas*). Por defecto solo enseña el campo y la cifra. Se puede sustituir por una **página de tooltip**: una página pequeña, diseñada por ti, que aparece filtrada por el elemento que tiene el ratón encima.
 
-### Ejercicio 5.4.a · Crear la página de tooltip
+### Ejercicio 5.4.a · Preparar la página de rutas
 
-1. Añade una página nueva y llámala `Tooltip familia`.
+1. Añade una página nueva y llámala `Análisis de rutas`.
+2. Copia de `Inicio` las segmentaciones de `Ejercicio` y `Mes nombre` (**Ctrl + C** en `Inicio`, **Ctrl + V** en la página nueva). Power BI pregunta si quieres sincronizarlas: elige **Sincronizar**, y el año y los meses que elijas en una página se aplicarán también en la otra.
+3. Inserta tres tarjetas en fila: `Ventas`, `% Margen` y `Nº clientes`.
+4. Debajo, inserta un **Gráfico de barras agrupadas** con `Ruta` en el **Eje Y** y `Ventas` en el **Eje X**, ordenado de mayor a menor. Ponle el título `Rutas`.
+
+### Ejercicio 5.4.b · Crear la página de tooltip
+
+1. Añade una página nueva y llámala `Tooltip ruta`.
 2. Con la página seleccionada (haz clic en una zona vacía del lienzo), abre el panel **Formato** de la página:
    - En **Información de la página**, activa **Permitir el uso como información sobre herramientas**.
    - En **Configuración del lienzo**, elige el tipo **Información sobre herramientas**. La página se queda en un tamaño pequeño, de unos 320 × 240 píxeles.
 3. Construye la página, sin llenarla demasiado:
-   - Tarjetas con `Ventas`, `% Margen` y `% Var. Ventas`.
+   - Tarjetas con `Ventas`, `% Margen` y `Nº clientes`.
    - Un **Gráfico de barras** pequeño con `Cliente` en el **Eje Y** y `Ventas` en el **Eje X**.
 4. Deja solo los 5 mejores clientes. En el panel **Filtros**, despliega el filtro de `Cliente` en ese gráfico:
    - **Tipo de filtro:** **N superior**.
@@ -112,35 +141,36 @@ Al pasar el ratón por una barra, Power BI muestra un pequeño cuadro con el val
    - Pulsa **Aplicar filtro**.
 5. Oculta la página: clic derecho en la pestaña > **Ocultar página**. El usuario no necesita verla como página normal.
 
-### Ejercicio 5.4.b · Asignarla a un gráfico
+### Ejercicio 5.4.c · Asignarla al gráfico de rutas
 
-1. Vuelve a `Inicio` y selecciona el gráfico de barras del ranking de familias.
-2. En **Formato > General > Información sobre herramientas**, elige el tipo **Página de informe** y, en **Página**, `Tooltip familia`.
-3. Pasa el ratón por la barra de CERVEBEL. Aparece tu página, filtrada por esa familia: sus ventas, su margen, su variación y sus 5 mejores clientes.
+1. Vuelve a `Análisis de rutas` y selecciona el gráfico `Rutas`.
+2. En **Formato > General > Información sobre herramientas**, elige el tipo **Página de informe** y, en **Página**, `Tooltip ruta`.
+3. Pasa el ratón por la primera ruta. Aparece tu página, filtrada por esa ruta: sus ventas, su margen, cuántos clientes tiene y cuáles son los 5 mejores.
 
 Funciona por el mismo mecanismo de siempre: la barra que tiene el ratón encima filtra la página de tooltip, igual que un clic filtra el resto de la página.
 
-> Fíjate en que el tooltip también respeta las segmentaciones de `Inicio`. Si eliges 2025, el tooltip muestra 2025.
+> Fíjate en que el tooltip también respeta las segmentaciones. Si eliges 2025, el tooltip muestra 2025.
 
 ---
 
 ## 5.5 Marcadores y botones
 
-Un **marcador** guarda cómo está una página en un momento dado: qué objetos visuales se ven y cuáles están ocultos. Un **botón** aplica ese marcador con un clic. Juntos sirven para que una misma zona de la página muestre cosas distintas, por ejemplo un gráfico o una tabla, sin llenar la página de objetos visuales.
+Un **marcador** guarda cómo está una página en un momento dado: qué objetos visuales se ven y cuáles están ocultos. Un **botón** aplica ese marcador con un clic. Juntos sirven para que una misma zona de la página muestre cosas distintas sin llenarla de objetos visuales. En la parte inferior de `Análisis de rutas` vas a poder elegir entre ver la evolución mensual o el detalle por ruta y mes.
 
 ### Ejercicio 5.5.a · Preparar los dos objetos visuales
 
-1. En `Inicio`, inserta una **Matriz** con `Mes nombre` en **Filas** y `Ventas`, `Ventas AA` y `% Var. Ventas` en **Valores**.
-2. Dale el mismo tamaño que el gráfico de líneas del ejercicio 5.2.c y colócala exactamente encima.
-3. Abre en la cinta **Ver** los paneles **Selección** y **Marcadores**.
-4. En el panel **Selección** aparecen todos los objetos visuales de la página. Haz doble clic en el nombre del gráfico de líneas y llámalo `Gráfico evolución`. Llama a la matriz nueva `Tabla evolución`. Así sabrás cuál es cuál.
+1. En la parte inferior de `Análisis de rutas`, inserta un **Gráfico de líneas** con `Mes nombre` en el **Eje X** y `Ventas` y `Ventas AA` en el **Eje Y**. Ponle el título `Evolución mensual`.
+2. Inserta una **Matriz** con `Ruta` en **Filas**, `Mes nombre` en **Columnas** y `Ventas` en **Valores**. Ponle el título `Detalle por ruta y mes`.
+3. Da a la matriz el mismo tamaño que el gráfico de líneas y colócala exactamente encima.
+4. Abre en la cinta **Ver** los paneles **Selección** y **Marcadores**.
+5. En el panel **Selección** aparecen todos los objetos visuales de la página. Haz doble clic en el nombre del gráfico de líneas y llámalo `Evolución`. Llama a la matriz `Detalle`. Así sabrás cuál es cuál.
 
 ### Ejercicio 5.5.b · Crear los marcadores
 
-1. En el panel **Selección**, oculta `Tabla evolución` con el icono del ojo. Se ve solo el gráfico.
-2. En el panel **Marcadores**, pulsa **Agregar**. Haz doble clic en el marcador creado y llámalo `Ver gráfico`.
-3. Ahora invierte los ojos: oculta `Gráfico evolución` y muestra `Tabla evolución`.
-4. **Agregar** otra vez y llama al nuevo marcador `Ver tabla`.
+1. En el panel **Selección**, oculta `Detalle` con el icono del ojo. Se ve solo el gráfico.
+2. En el panel **Marcadores**, pulsa **Agregar**. Haz doble clic en el marcador creado y llámalo `Rutas - Evolución`.
+3. Ahora invierte los ojos: oculta `Evolución` y muestra `Detalle`.
+4. **Agregar** otra vez y llama al nuevo marcador `Rutas - Detalle`.
 5. En cada marcador, abre los tres puntos (**...**) y **desmarca Datos**. Deja marcados **Mostrar** y **Página actual**.
 
 > **Por qué desmarcar Datos.** Con **Datos** marcado, el marcador también guarda los filtros y segmentaciones del momento en que lo creaste. Al pulsar el botón, el usuario perdería el año y los meses que hubiera elegido. Con **Datos** desmarcado, el marcador solo cambia lo que se ve.
@@ -150,11 +180,11 @@ Un **marcador** guarda cómo está una página en un momento dado: qué objetos 
 ### Ejercicio 5.5.c · Los botones
 
 1. **Insertar > Botones > En blanco**.
-2. En el formato del botón, activa **Acción**. En **Tipo** elige **Marcador** y en **Marcador** elige `Ver gráfico`.
-3. En **Estilo > Texto**, escribe `Gráfico`.
-4. Repite con otro botón: marcador `Ver tabla` y texto `Tabla`.
-5. Coloca los dos botones sobre el gráfico, en la esquina superior derecha.
-6. Prueba los botones con **Ctrl + clic**. Cambia antes el año en la segmentación y comprueba que el filtro se mantiene al pasar del gráfico a la tabla.
+2. En el formato del botón, activa **Acción**. En **Tipo** elige **Marcador** y en **Marcador** elige `Rutas - Evolución`.
+3. En **Estilo > Texto**, escribe `Evolución`.
+4. Repite con otro botón: marcador `Rutas - Detalle` y texto `Detalle`.
+5. Coloca los dos botones encima de la zona que cambian.
+6. Prueba los botones con **Ctrl + clic**. Cambia antes el año en la segmentación y comprueba que el filtro se mantiene al pasar de una vista a otra.
 
 > **Atajo:** **Insertar > Botones > Navegador > Navegador de marcadores** crea de una vez un botón por cada marcador del informe. Si tienes marcadores en varias páginas, agrupa los de cada página (selecciónalos con Ctrl > **...** > **Agrupar**) y elige el grupo en el formato del navegador.
 
@@ -162,45 +192,43 @@ Un **marcador** guarda cómo está una página en un momento dado: qué objetos 
 
 ## 5.6 Parámetro de campo
 
-El ranking del ejercicio 5.2.d muestra las ventas por familia. Si alguien quiere verlas por cliente, por provincia o por ruta, no hace falta un gráfico para cada cosa. Un **parámetro de campo** es una pequeña tabla con una lista de campos: el usuario elige uno en una segmentación y el gráfico cambia de campo.
+El gráfico `Rutas` ordena las rutas por ventas. Pero una ruta puede vender mucho con poco margen, o tener pocos clientes muy grandes. Para verlo no hace falta un gráfico para cada cifra. Un **parámetro de campo** es una pequeña tabla con una lista de campos o medidas: el usuario elige uno en una segmentación y el gráfico cambia.
 
 ### Ejercicio 5.6.a · Crear el parámetro de campo
 
 1. En la cinta **Modelado**, elige **Nuevo parámetro > Campos**.
-2. En **Nombre**, escribe `Ver por`.
-3. En la lista de campos de la derecha, marca por este orden: `Familia` (de `DimProducto`), `Cliente` (de `DimCliente`), `Provincia` (de `DimCliente`) y `Ruta` (de `DimRuta`). El orden en que los marcas es el orden en que saldrán en la segmentación.
+2. En **Nombre**, escribe `Ver cifra`.
+3. En la lista de la derecha, abre `_Medidas` y marca por este orden: `Ventas`, `Margen` y `Nº clientes`. El orden en que los marcas es el orden en que saldrán en la segmentación.
 4. Deja marcada la casilla **Agregar segmentación a esta página** y pulsa **Crear**.
 
-Power BI crea una tabla nueva, `Ver por`, y una segmentación con los cuatro campos.
+Power BI crea una tabla nueva, `Ver cifra`, y una segmentación con las tres medidas. Colócala a la derecha de las tarjetas.
 
 > Si en tu versión de Power BI Desktop no aparece **Nuevo parámetro > Campos**, revisa **Archivo > Opciones y configuración > Opciones > Características en versión preliminar** y activa **Parámetros de campo**.
 
-### Ejercicio 5.6.b · Usarlo en el gráfico
+### Ejercicio 5.6.b · Usarlo en el gráfico de rutas
 
-1. Copia el gráfico de barras del ranking de familias (**Ctrl + C**, **Ctrl + V**) y coloca la copia al lado.
-2. En la copia, quita `Familia` del **Eje Y** y arrastra en su lugar el campo `Ver por` de la tabla `Ver por`.
-3. Ordena el gráfico por `Ventas`, de mayor a menor.
-4. En la segmentación, elige `Cliente`, después `Ruta`. El gráfico cambia de campo.
-5. En el formato de la segmentación, en **Configuración de la segmentación > Selección**, activa **Selección única**, para que el usuario elija un solo campo cada vez.
+1. Selecciona el gráfico `Rutas`. Quita `Ventas` del **Eje X** y arrastra en su lugar el campo `Ver cifra` de la tabla `Ver cifra`.
+2. Ordena el gráfico por `Ver cifra`, de mayor a menor.
+3. En la segmentación, elige `Margen` y después `Nº clientes`. El gráfico cambia de cifra y las rutas se reordenan.
+4. En el formato de la segmentación, en **Configuración de la segmentación > Selección**, activa **Selección única**, para que el usuario elija una sola cifra cada vez.
+
+¿La ruta que más vende es también la que más margen deja? ¿Y la que tiene más clientes?
 
 ### Ejercicio 5.6.c · Cambiar los nombres que se ven
 
-Selecciona la tabla `Ver por` en el panel **Datos**. En la barra de fórmulas verás algo parecido a esto:
+Selecciona la tabla `Ver cifra` en el panel **Datos**. En la barra de fórmulas verás algo parecido a esto:
 
 ```
-Ver por = {
-    ("Familia", NAMEOF('DimProducto'[Familia]), 0),
-    ("Cliente", NAMEOF('DimCliente'[Cliente]), 1),
-    ("Provincia", NAMEOF('DimCliente'[Provincia]), 2),
-    ("Ruta", NAMEOF('DimRuta'[Ruta]), 3)
+Ver cifra = {
+    ("Ventas", NAMEOF('_Medidas'[Ventas]), 0),
+    ("Margen", NAMEOF('_Medidas'[Margen]), 1),
+    ("Nº clientes", NAMEOF('_Medidas'[Nº clientes]), 2)
 }
 ```
 
-Cada línea es una opción de la segmentación: el texto que se ve, el campo al que apunta y el orden. Cambia `"Cliente"` por `"Clientes"` y pulsa **Intro**: la segmentación muestra el nombre nuevo. Así puedes poner nombres más claros sin tocar el modelo.
+Cada línea es una opción de la segmentación: el texto que se ve, la medida a la que apunta y el orden. Cambia `"Nº clientes"` por `"Clientes"` y pulsa **Intro**: la segmentación muestra el nombre nuevo. Así puedes poner nombres más claros sin tocar el modelo.
 
-> Un parámetro de campo también puede contener **medidas**. Por ejemplo, uno con `Ventas`, `Margen` y `Presupuesto` deja elegir qué cifra muestra el gráfico. Se crea igual, marcando medidas en lugar de columnas.
-
-Guarda `Mi_Modelo_Ventas.pbix`.
+> Un parámetro de campo también puede contener **columnas**. Por ejemplo, uno con `Familia`, `Cliente`, `Provincia` y `Ruta` deja elegir por qué se agrupa un gráfico. Se crea igual, marcando columnas en lugar de medidas.
 
 ---
 
@@ -216,9 +244,9 @@ Un **cálculo visual** es una fórmula DAX que vive dentro de un objeto visual, 
 
 Regla práctica: si el cálculo tiene sentido de negocio y lo vas a usar en más sitios, **medida**. Si es una forma de presentar lo que ya se ve en un gráfico (porcentaje del total, acumulado, media móvil), **cálculo visual**.
 
-### Ejercicio 5.7.a · Porcentaje del total y acumulado
+### Ejercicio 5.7.a · Peso de cada ruta y acumulado
 
-1. Crea una página nueva, `Familias`, con una **Tabla** que tenga `Familia` y `Ventas`. Ordénala por `Ventas`, de mayor a menor.
+1. En `Análisis de rutas`, a la derecha del gráfico `Rutas`, inserta una **Tabla** con `Ruta` y `Ventas`. Ordénala por `Ventas`, de mayor a menor, y ponle el título `Ranking de rutas`.
 2. Con la tabla seleccionada, pulsa **Nuevo cálculo visual** en la cinta **Inicio**. Se abre el modo de edición de cálculos visuales, con la tabla en grande y una barra de fórmulas.
 3. Escribe y pulsa **Intro**:
 
@@ -226,7 +254,7 @@ Regla práctica: si el cálculo tiene sentido de negocio y lo vas a usar en más
    % del total = DIVIDE ( [Ventas], COLLAPSEALL ( [Ventas], ROWS ) )
    ```
 
-   `COLLAPSEALL` sube hasta el total de las filas: cada familia se divide entre el total de la tabla.
+   `COLLAPSEALL` sube hasta el total de las filas: cada ruta se divide entre el total de la tabla.
 4. Crea un segundo cálculo visual:
 
    ```
@@ -236,13 +264,13 @@ Regla práctica: si el cálculo tiene sentido de negocio y lo vas a usar en más
    `RUNNINGSUM` va sumando fila a fila, en el orden de la tabla.
 5. Da a los dos cálculos formato de porcentaje con un decimal y vuelve al informe con **Atrás** (arriba a la izquierda).
 
-Resultado: un análisis de Pareto. Lee la columna `% acumulado`: ¿cuántas familias hacen falta para llegar al 80 % de las ventas?
+Resultado: un análisis de Pareto. Lee la columna `% acumulado`: ¿cuántas rutas hacen falta para llegar al 80 % de las ventas?
 
-> Compáralo con el ejercicio 4.3.b, donde calculaste el peso de cada familia con una medida, `CALCULATE` y `ALL`. El resultado es el mismo, pero el cálculo visual es más corto y no añade nada al modelo. Además, sirve para cualquier dimensión: cambia `Familia` por `Provincia` en la tabla y los porcentajes siguen siendo correctos, sin necesidad de `ALL ( DimCliente )`.
+> Compáralo con el ejercicio 4.3.b. Añade a esta tabla la medida `% sobre total` que creaste allí: da 100 % en todas las rutas, porque `ALL ( DimProducto )` quita el filtro de producto, pero no el de ruta. Tendrías que crear otra medida con `ALL ( DimRuta )`. El cálculo visual, en cambio, funciona con cualquier campo que pongas en las filas. Quita `% sobre total` de la tabla cuando lo hayas visto.
 
-### Ejercicio 5.7.b · Media móvil en un gráfico
+### Ejercicio 5.7.b · Media móvil en el gráfico de evolución
 
-1. Selecciona el gráfico de líneas `Gráfico evolución` de `Inicio` y pulsa **Nuevo cálculo visual**.
+1. Pulsa el botón `Evolución` para ver el gráfico de líneas, selecciónalo y pulsa **Nuevo cálculo visual**.
 2. Escribe:
 
    ```
@@ -250,6 +278,7 @@ Resultado: un análisis de Pareto. Lee la columna `% acumulado`: ¿cuántas fami
    ```
 
 3. Vuelve al informe. El gráfico tiene una línea más: la media de cada mes con los dos anteriores, que suaviza los altibajos y deja ver la tendencia.
+4. Has cambiado la página después de crear los marcadores: pulsa **...** > **Actualizar** en `Rutas - Evolución` (con el gráfico visible) para que el marcador quede al día.
 
 > No hace falta escribir las fórmulas de memoria. En el modo de edición, el botón **fx** ofrece plantillas: total acumulado, media móvil, porcentaje del elemento primario, comparación con el anterior, etc.
 
@@ -257,7 +286,92 @@ Guarda `Mi_Modelo_Ventas.pbix`.
 
 ---
 
-## 5.8 Repaso
+## 5.8 Ejercicio final · Tu página de Análisis de producto
+
+Ahora te toca a ti. Vas a construir solo una página completa. No hay clics paso a paso: el enunciado te dice qué tiene que conseguir cada parte y te da pistas que te remiten a los apartados donde lo aprendiste. Cuando termines, la página debe responder a una pregunta: **¿qué productos y familias nos hacen ganar dinero, y cuáles solo nos hacen vender?**
+
+Así debería quedar (orientativo):
+
+```
++--------------------------------------------------------------+
+| Análisis de producto            [Ejercicio]  [Mes]           |
++----------+----------+----------+----------+------------------+
+| Ventas   | % Margen | Cantidad | Nº prod. | [Ver cifra]      |
++----------+----------+----------+----------+------------------+
+|  Ventas por familia (mapa de árbol)       | Top 10 productos |
+|                                           |                  |
++-------------------------------------------+------------------+
+| [Mapa de productos] [Detalle]                                |
+|  Dispersión de productos  /  Matriz Familia > Producto       |
++--------------------------------------------------------------+
+```
+
+### Paso 1 · La página y los filtros
+
+1. Crea una página nueva llamada `Análisis de producto`.
+2. Arriba a la izquierda pon el título de la página. Tienes que encontrar tú cómo insertar un texto que no sea un objeto visual de datos.
+3. Añade las segmentaciones de `Ejercicio` y `Mes nombre`, sincronizadas con las otras páginas (5.4.a).
+
+### Paso 2 · Los indicadores
+
+1. Crea una fila de cuatro tarjetas: `Ventas`, `% Margen`, `Cantidad` y el número de productos distintos vendidos.
+2. Esta última medida no existe todavía: créala tú y llámala `Nº productos`. Pista: es la misma idea que `Nº clientes` (4.2.a), pero con otra columna.
+
+**Comprueba:** con los mismos filtros, `Ventas` y `% Margen` dan exactamente lo mismo que en `Inicio`.
+
+### Paso 3 · ¿Qué familias pesan más?
+
+1. Debajo de las tarjetas, representa las ventas por familia con un objeto visual en el que **cada familia sea un rectángulo de tamaño proporcional a sus ventas**. No es un gráfico de barras: búscalo en el panel Visualizaciones.
+2. Haz clic en la familia más grande. Todo lo demás de la página tiene que filtrarse. Vuelve a hacer clic para quitar el filtro.
+
+### Paso 4 · Top 10 de productos, con cifra a elegir
+
+1. A la derecha, crea un gráfico de barras con los productos ordenados de mayor a menor.
+2. Debe mostrar **solo los 10 primeros**. Pista: lo hiciste con los clientes en la página de tooltip (5.4.b).
+3. El usuario debe poder elegir si el ranking se hace por `Ventas`, por `Margen` o por `Nº clientes`. No crees nada nuevo: el parámetro de campo del 5.6 es una tabla del modelo y sirve en cualquier página.
+
+**Comprueba:** con `Margen`, el orden de los productos cambia. ¿El primero por ventas es también el primero por margen?
+
+> **Reto:** crea un segundo parámetro de campo, `Ver por`, con las columnas `Familia` y `Producto`, y úsalo en el mapa de árbol del paso 3.
+
+### Paso 5 · Un tooltip para cada producto
+
+1. Crea una página de tooltip llamada `Tooltip producto`. Debe enseñar el `% Margen` y el `Nº clientes` del producto, y un pequeño gráfico de su evolución mensual de `Ventas` frente a `Ventas AA`.
+2. Asígnala al gráfico del top 10.
+3. No debe verse como una página más del informe.
+
+**Comprueba:** al pasar el ratón por el primer producto del top 10, el tooltip muestra solo ese producto y respeta el año elegido.
+
+### Paso 6 · Dos vistas en el mismo hueco: mapa de productos y detalle
+
+En la parte inferior vas a colocar dos objetos visuales, uno encima del otro, y el usuario elegirá cuál ver.
+
+1. **Mapa de productos:** un gráfico en el que **cada punto sea un producto**, con las ventas en horizontal, el `% Margen` en vertical y el tamaño del punto según la `Cantidad`. Asígnale también el tooltip del paso 5.
+2. **Detalle:** una matriz con `Familia` y, debajo, `Producto` en las filas, y `Ventas`, `Margen` y `% Margen` en los valores.
+   - Añade a la matriz un **cálculo visual** que muestre qué porcentaje supone cada producto **dentro de su familia** (no sobre el total). Pista: entre las plantillas del botón **fx** hay una que habla del «elemento primario».
+   - Aplica formato condicional al `% Margen` para que los márgenes bajos destaquen en rojo (4.4.c).
+3. Crea dos marcadores y dos botones, `Mapa de productos` y `Detalle`, que alternen las dos vistas.
+   - Elegir otro año en la segmentación y cambiar de vista **no puede** quitar el año elegido.
+   - Los botones deben ir encima de la zona que cambian.
+
+**Comprueba:** en el mapa de productos, los puntos de abajo a la derecha son productos que venden mucho con poco margen. En el detalle, el porcentaje dentro de cada familia suma 100 %.
+
+### Paso 7 · Responde con tu página
+
+Sin crear nada más, usando solo la página, responde:
+
+1. En 2025, ¿qué familia vende más? ¿Es también la que más margen deja?
+2. ¿Qué producto del top 10 por ventas tiene el `% Margen` más bajo?
+3. Busca un producto que venda poco pero con mucho margen. ¿Dónde lo has encontrado, en el mapa o en el detalle?
+4. Elige una familia en el mapa de árbol: ¿cuántos productos distintos ha vendido?
+
+Guarda `Mi_Modelo_Ventas.pbix`.
+
+> **Reto extra:** que desde el top 10 se pueda saltar, con clic derecho, a una página `Detalle producto` con toda la información de un solo producto. Pista: 5.3.
+
+---
+
+## 5.9 Repaso
 
 | Quiero... | Cómo |
 |---|---|
@@ -269,7 +383,7 @@ Guarda `Mi_Modelo_Ventas.pbix`.
 | Saltar al detalle de un elemento | **Obtener detalles** |
 | Enseñar más detalle al pasar el ratón | **Página de tooltip**, asignada en **Formato > General > Información sobre herramientas** |
 | Alternar lo que se ve en una zona de la página | **Marcadores** (con **Datos** desmarcado) y **botones** con acción Marcador |
-| Que el usuario elija el campo de un gráfico | **Modelado > Nuevo parámetro > Campos** |
+| Que el usuario elija la cifra o el campo de un gráfico | **Parámetro de campo**: **Modelado > Nuevo parámetro > Campos** |
 | Porcentaje del total, acumulado o media móvil en un objeto visual | **Nuevo cálculo visual** |
 
 **Lo que te llevas de este capítulo:** el informe es la parte visible, pero se apoya en todo lo anterior. Con un modelo bien hecho, cada objeto visual que añades funciona a la primera, y cada clic filtra todo el informe de forma coherente.
