@@ -98,20 +98,21 @@ En los apartados 5.4 a 5.7, el profesor construye en directo una página nueva: 
 
 **Tú no tienes que hacer nada todavía: mira y pregunta.** Cada apartado explica la técnica y recoge los pasos que se siguen en clase, para que puedas consultarlos después. Los necesitarás en el 5.8, donde construirás tú solo una página de análisis de producto con estas mismas técnicas.
 
-Así queda la página al terminar el 5.7 (orientativo):
+Así queda la página al terminar el 5.7 (orientativo). A la izquierda y arriba, el **esqueleto** que viene al duplicar `Análisis de clientes`: botonera, segmentaciones y tarjetas de cabecera.
 
 ```
-+--------------------------------------------------------------+
-| Análisis de rutas               [Ejercicio]  [Mes]           |
-+--------------+--------------+--------------+-----------------+
-| Ventas       | % Margen     | Nº clientes  | [Ver cifra]     |
-+--------------+--------------+--------------+-----------------+
-|  Rutas (barras, con tooltip)               | Ranking rutas   |
-|                                            | % total y acum. |
-+--------------------------------------------+-----------------+
-| [Evolución] [Detalle]                                        |
-|  Evolución mensual  /  Matriz Ruta x Mes                     |
-+--------------------------------------------------------------+
++------------------------------------------------------------------+
+| [Última actualización]                           [Última venta]  |
++-------------+----------------------------------------------------+
+| Home        | Ventas | % Margen | Nº clientes     [Ver cifra]    |
+| Clientes    +----------------------------------------------------|
+| > Rutas     | Rutas (barras, con tooltip)  | Ranking de rutas    |
+| Producto    |                              | % total y acum.     |
+|             +----------------------------------------------------|
+| [Ejercicio] | [Evolución] [Detalle]                              |
+| [Familia]   | Evolución mensual  /  Matriz Ruta x Mes            |
+| [Ruta]      |                                                    |
++-------------+----------------------------------------------------+
 ```
 
 ---
@@ -122,10 +123,11 @@ Al pasar el ratón por una barra, Power BI muestra un pequeño cuadro con el val
 
 ### 5.4.a · Preparar la página de rutas
 
-1. Añade una página nueva y llámala `Análisis de rutas`.
-2. Copia de `Inicio` las segmentaciones de `Ejercicio` y `Mes nombre` (**Ctrl + C** en `Inicio`, **Ctrl + V** en la página nueva). Power BI pregunta si quieres sincronizarlas: elige **Sincronizar**, y el año y los meses que elijas en una página se aplicarán también en la otra.
-3. Inserta tres tarjetas en fila: `Ventas`, `% Margen` y `Nº clientes`.
-4. Debajo, inserta un **Gráfico de barras agrupadas** con `Ruta` en el **Eje Y** y `Ventas` en el **Eje X**, ordenado de mayor a menor. Ponle el título `Rutas`.
+1. Duplica la página `Análisis de clientes`: clic derecho en su pestaña > **Duplicar página**. Llama a la copia `Análisis de rutas`.
+2. Borra todo menos el **esqueleto**: la botonera, las segmentaciones y las tarjetas de la cabecera. Así la página nueva tiene los mismos filtros y la misma navegación en el mismo sitio que las demás, sin rehacer nada. Fíjate en que la botonera ya incluye la página nueva.
+3. En la segmentación de `Cliente`, cambia el campo por `Ruta`: en esta página tiene más sentido filtrar por ruta.
+4. Inserta tres tarjetas en fila: `Ventas`, `% Margen` y `Nº clientes`.
+5. Debajo, inserta un **Gráfico de barras agrupadas** con `Ruta` en el **Eje Y** y `Ventas` en el **Eje X**, ordenado de mayor a menor. Ponle el título `Rutas`.
 
 ### 5.4.b · Crear la página de tooltip
 
@@ -296,9 +298,9 @@ Así debe quedar. Los círculos naranjas indican el paso del enunciado que const
 
 ### Paso 1 · La página y los filtros
 
-1. Crea una página nueva llamada `Análisis de producto`.
-2. Arriba a la izquierda pon el título de la página. Tienes que encontrar tú cómo insertar un texto que no sea un objeto visual de datos.
-3. Añade las segmentaciones de `Ejercicio` y `Mes nombre`, sincronizadas con las de `Inicio`: si eliges 2025 en una página, la otra también debe quedar en 2025. Pista: 5.4.a.
+1. Crea la página `Análisis de producto` partiendo del **esqueleto** de `Análisis de clientes`: la botonera, las segmentaciones y las tarjetas de la cabecera tienen que quedar exactamente en el mismo sitio que en las demás páginas (en gris en la imagen). Pista: 5.4.a.
+2. Comprueba que la botonera lleva a la página nueva y que, desde ella, puedes volver a las demás.
+3. Deja las segmentaciones como vienen. Si eliges 2025 en `Análisis de clientes`, ¿se mantiene al llegar a esta página? Si no, revisa **Ver > Sincronizar segmentaciones**.
 
 ### Paso 2 · Los indicadores
 
