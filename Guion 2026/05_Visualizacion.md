@@ -1,6 +1,6 @@
 # 5. Visualización
 
-**En este capítulo:** cómo elegir el objeto visual adecuado para cada pregunta, cómo construir una página de inicio con los indicadores principales, cómo crear una página de detalle a la que se llega con un clic, cómo cambiar lo que se ve con marcadores y botones, y cómo dejar que el usuario elija el campo de un gráfico con un parámetro de campo.
+**En este capítulo:** cómo elegir el objeto visual adecuado para cada pregunta, cómo construir una página de inicio con los indicadores principales, cómo crear una página de detalle a la que se llega con un clic, cómo cambiar lo que se ve con marcadores y botones, cómo dejar que el usuario elija el campo de un gráfico con un parámetro de campo, cómo enseñar más información al pasar el ratón con un tooltip y cómo hacer cálculos dentro de un objeto visual con los cálculos visuales.
 
 **Punto de partida:** `Mi_Modelo_Ventas.pbix`, tal como lo dejaste al final del capítulo 4. Si no lo terminaste, abre `C:\Curso-Power-BI-Basico-main\Proyecto Modelo de Ventas\Checkpoint_Cap4_DAX.pbix` y guárdalo con el nombre `Mi_Modelo_Ventas.pbix`.
 
@@ -172,7 +172,92 @@ Guarda `Mi_Modelo_Ventas.pbix`.
 
 ---
 
-## 5.6 Repaso
+## 5.6 Tooltips: más información al pasar el ratón
+
+Al pasar el ratón por una barra, Power BI muestra un pequeño cuadro con el valor: es el **tooltip** (en Power BI Desktop, *información sobre herramientas*). Por defecto solo enseña el campo y la cifra. Se puede sustituir por una **página de tooltip**: una página pequeña, diseñada por ti, que aparece filtrada por el elemento que tiene el ratón encima.
+
+### Ejercicio 5.6.a · Crear la página de tooltip
+
+1. Añade una página nueva y llámala `Tooltip familia`.
+2. Con la página seleccionada (haz clic en una zona vacía del lienzo), abre el panel **Formato** de la página:
+   - En **Información de la página**, activa **Permitir el uso como información sobre herramientas**.
+   - En **Configuración del lienzo**, elige el tipo **Información sobre herramientas**. La página se queda en un tamaño pequeño, de unos 320 × 240 píxeles.
+3. Construye la página, sin llenarla demasiado:
+   - Tarjetas con `Ventas`, `% Margen` y `% Var. Ventas`.
+   - Un **Gráfico de barras** pequeño con `Cliente` en el **Eje Y** y `Ventas` en el **Eje X**.
+4. Deja solo los 5 mejores clientes. En el panel **Filtros**, despliega el filtro de `Cliente` en ese gráfico:
+   - **Tipo de filtro:** **N superior**.
+   - **Mostrar elementos:** **Superior**, **5**.
+   - **Por valor:** arrastra `Ventas`.
+   - Pulsa **Aplicar filtro**.
+5. Oculta la página: clic derecho en la pestaña > **Ocultar página**. El usuario no necesita verla como página normal.
+
+### Ejercicio 5.6.b · Asignarla a un gráfico
+
+1. Vuelve a `Inicio` y selecciona el gráfico de barras del ranking de familias.
+2. En **Formato > General > Información sobre herramientas**, elige el tipo **Página de informe** y, en **Página**, `Tooltip familia`.
+3. Pasa el ratón por la barra de CERVEBEL. Aparece tu página, filtrada por esa familia: sus ventas, su margen, su variación y sus 5 mejores clientes.
+
+Funciona por el mismo mecanismo de siempre: la barra que tiene el ratón encima filtra la página de tooltip, igual que un clic filtra el resto de la página.
+
+> Fíjate en que el tooltip también respeta las segmentaciones de `Inicio`. Si eliges 2025, el tooltip muestra 2025.
+
+---
+
+## 5.7 Cálculos visuales
+
+Un **cálculo visual** es una fórmula DAX que vive dentro de un objeto visual, no en el modelo. Calcula sobre lo que el objeto visual ya muestra: la fila anterior, el total, el acumulado. Para este tipo de cálculos es mucho más sencillo que una medida.
+
+| Medida | Cálculo visual |
+|---|---|
+| Se guarda en el modelo y se puede usar en cualquier objeto visual | Solo existe en el objeto visual donde la creas |
+| Calcula a partir de los filtros del modelo | Calcula a partir de las filas y columnas del objeto visual |
+| La ven otros informes y la IA | No la ve nadie más |
+
+Regla práctica: si el cálculo tiene sentido de negocio y lo vas a usar en más sitios, **medida**. Si es una forma de presentar lo que ya se ve en un gráfico (porcentaje del total, acumulado, media móvil), **cálculo visual**.
+
+### Ejercicio 5.7.a · Porcentaje del total y acumulado
+
+1. Crea una página nueva, `Familias`, con una **Tabla** que tenga `Familia` y `Ventas`. Ordénala por `Ventas`, de mayor a menor.
+2. Con la tabla seleccionada, pulsa **Nuevo cálculo visual** en la cinta **Inicio**. Se abre el modo de edición de cálculos visuales, con la tabla en grande y una barra de fórmulas.
+3. Escribe y pulsa **Intro**:
+
+   ```
+   % del total = DIVIDE ( [Ventas], COLLAPSEALL ( [Ventas], ROWS ) )
+   ```
+
+   `COLLAPSEALL` sube hasta el total de las filas: cada familia se divide entre el total de la tabla.
+4. Crea un segundo cálculo visual:
+
+   ```
+   % acumulado = DIVIDE ( RUNNINGSUM ( [Ventas] ), COLLAPSEALL ( [Ventas], ROWS ) )
+   ```
+
+   `RUNNINGSUM` va sumando fila a fila, en el orden de la tabla.
+5. Da a los dos cálculos formato de porcentaje con un decimal y vuelve al informe con **Atrás** (arriba a la izquierda).
+
+Resultado: un análisis de Pareto. Lee la columna `% acumulado`: ¿cuántas familias hacen falta para llegar al 80 % de las ventas?
+
+> Compáralo con el ejercicio 4.3.b, donde calculaste el peso de cada familia con una medida, `CALCULATE` y `ALL`. El resultado es el mismo, pero el cálculo visual es más corto y no añade nada al modelo. Además, sirve para cualquier dimensión: cambia `Familia` por `Provincia` en la tabla y los porcentajes siguen siendo correctos, sin necesidad de `ALL ( DimCliente )`.
+
+### Ejercicio 5.7.b · Media móvil en un gráfico
+
+1. Selecciona el gráfico de líneas `Gráfico evolución` de `Inicio` y pulsa **Nuevo cálculo visual**.
+2. Escribe:
+
+   ```
+   Media móvil 3 meses = MOVINGAVERAGE ( [Ventas], 3 )
+   ```
+
+3. Vuelve al informe. El gráfico tiene una línea más: la media de cada mes con los dos anteriores, que suaviza los altibajos y deja ver la tendencia.
+
+> No hace falta escribir las fórmulas de memoria. En el modo de edición, el botón **fx** ofrece plantillas: total acumulado, media móvil, porcentaje del elemento primario, comparación con el anterior, etc.
+
+Guarda `Mi_Modelo_Ventas.pbix`.
+
+---
+
+## 5.8 Repaso
 
 | Quiero... | Cómo |
 |---|---|
@@ -184,5 +269,7 @@ Guarda `Mi_Modelo_Ventas.pbix`.
 | Saltar al detalle de un elemento | **Obtener detalles** |
 | Alternar lo que se ve en una zona de la página | **Marcadores** (con **Datos** desmarcado) y **botones** con acción Marcador |
 | Que el usuario elija el campo de un gráfico | **Modelado > Nuevo parámetro > Campos** |
+| Enseñar más detalle al pasar el ratón | **Página de tooltip**, asignada en **Formato > General > Información sobre herramientas** |
+| Porcentaje del total, acumulado o media móvil en un objeto visual | **Nuevo cálculo visual** |
 
 **Lo que te llevas de este capítulo:** el informe es la parte visible, pero se apoya en todo lo anterior. Con un modelo bien hecho, cada objeto visual que añades funciona a la primera, y cada clic filtra todo el informe de forma coherente.
