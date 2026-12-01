@@ -1,6 +1,6 @@
 # 5. Visualización
 
-**En este capítulo:** cómo elegir el objeto visual adecuado para cada pregunta, cómo construir una página de inicio con los indicadores principales, cómo crear una página de detalle a la que se llega con un clic, cómo enseñar más información al pasar el ratón con un tooltip, cómo cambiar lo que se ve con marcadores y botones, cómo dejar que el usuario elija el campo de un gráfico con un parámetro de campo y cómo hacer cálculos dentro de un objeto visual con los cálculos visuales.
+**En este capítulo:** cómo elegir el objeto visual adecuado para cada pregunta, cómo construir una página de inicio con los indicadores principales y cómo crear una página de detalle a la que se llega con un clic. Después verás cómo el profesor construye una página de análisis de rutas con cuatro técnicas: tooltips, marcadores y botones, parámetros de campo y cálculos visuales. Y terminarás con un ejercicio final: una página de análisis de producto hecha por ti.
 
 **Punto de partida:** `Mi_Modelo_Ventas.pbix`, tal como lo dejaste al final del capítulo 4. Si no lo terminaste, abre `C:\Curso-Power-BI-Basico-main\Proyecto Modelo de Ventas\Checkpoint_Cap4_DAX.pbix` y guárdalo con el nombre `Mi_Modelo_Ventas.pbix`.
 
@@ -94,9 +94,11 @@ Guarda `Mi_Modelo_Ventas.pbix`.
 
 ## La página Análisis de rutas
 
-En los apartados 5.4 a 5.7 vas a construir, paso a paso, una página nueva: **Análisis de rutas**. Cada apartado le añade una técnica: un tooltip, marcadores y botones, un parámetro de campo y cálculos visuales. En clase la verás construir en directo; aquí tienes todos los pasos para repetirla en tu archivo. Después, en el 5.8, construirás tú solo una página de análisis de producto con las mismas técnicas.
+En los apartados 5.4 a 5.7, el profesor construye en directo una página nueva: **Análisis de rutas**. Cada apartado le añade una técnica: un tooltip, marcadores y botones, un parámetro de campo y cálculos visuales.
 
-Así quedará la página al terminar el 5.7 (orientativo):
+**Tú no tienes que hacer nada todavía: mira y pregunta.** Cada apartado explica la técnica y recoge los pasos que se siguen en clase, para que puedas consultarlos después. Los necesitarás en el 5.8, donde construirás tú solo una página de análisis de producto con estas mismas técnicas.
+
+Así queda la página al terminar el 5.7 (orientativo):
 
 ```
 +--------------------------------------------------------------+
@@ -118,14 +120,14 @@ Así quedará la página al terminar el 5.7 (orientativo):
 
 Al pasar el ratón por una barra, Power BI muestra un pequeño cuadro con el valor: es el **tooltip** (en Power BI Desktop, *información sobre herramientas*). Por defecto solo enseña el campo y la cifra. Se puede sustituir por una **página de tooltip**: una página pequeña, diseñada por ti, que aparece filtrada por el elemento que tiene el ratón encima.
 
-### Ejercicio 5.4.a · Preparar la página de rutas
+### 5.4.a · Preparar la página de rutas
 
 1. Añade una página nueva y llámala `Análisis de rutas`.
 2. Copia de `Inicio` las segmentaciones de `Ejercicio` y `Mes nombre` (**Ctrl + C** en `Inicio`, **Ctrl + V** en la página nueva). Power BI pregunta si quieres sincronizarlas: elige **Sincronizar**, y el año y los meses que elijas en una página se aplicarán también en la otra.
 3. Inserta tres tarjetas en fila: `Ventas`, `% Margen` y `Nº clientes`.
 4. Debajo, inserta un **Gráfico de barras agrupadas** con `Ruta` en el **Eje Y** y `Ventas` en el **Eje X**, ordenado de mayor a menor. Ponle el título `Rutas`.
 
-### Ejercicio 5.4.b · Crear la página de tooltip
+### 5.4.b · Crear la página de tooltip
 
 1. Añade una página nueva y llámala `Tooltip ruta`.
 2. Con la página seleccionada (haz clic en una zona vacía del lienzo), abre el panel **Formato** de la página:
@@ -141,7 +143,7 @@ Al pasar el ratón por una barra, Power BI muestra un pequeño cuadro con el val
    - Pulsa **Aplicar filtro**.
 5. Oculta la página: clic derecho en la pestaña > **Ocultar página**. El usuario no necesita verla como página normal.
 
-### Ejercicio 5.4.c · Asignarla al gráfico de rutas
+### 5.4.c · Asignarla al gráfico de rutas
 
 1. Vuelve a `Análisis de rutas` y selecciona el gráfico `Rutas`.
 2. En **Formato > General > Información sobre herramientas**, elige el tipo **Página de informe** y, en **Página**, `Tooltip ruta`.
@@ -157,7 +159,7 @@ Funciona por el mismo mecanismo de siempre: la barra que tiene el ratón encima 
 
 Un **marcador** guarda cómo está una página en un momento dado: qué objetos visuales se ven y cuáles están ocultos. Un **botón** aplica ese marcador con un clic. Juntos sirven para que una misma zona de la página muestre cosas distintas sin llenarla de objetos visuales. En la parte inferior de `Análisis de rutas` vas a poder elegir entre ver la evolución mensual o el detalle por ruta y mes.
 
-### Ejercicio 5.5.a · Preparar los dos objetos visuales
+### 5.5.a · Preparar los dos objetos visuales
 
 1. En la parte inferior de `Análisis de rutas`, inserta un **Gráfico de líneas** con `Mes nombre` en el **Eje X** y `Ventas` y `Ventas AA` en el **Eje Y**. Ponle el título `Evolución mensual`.
 2. Inserta una **Matriz** con `Ruta` en **Filas**, `Mes nombre` en **Columnas** y `Ventas` en **Valores**. Ponle el título `Detalle por ruta y mes`.
@@ -165,7 +167,7 @@ Un **marcador** guarda cómo está una página en un momento dado: qué objetos 
 4. Abre en la cinta **Ver** los paneles **Selección** y **Marcadores**.
 5. En el panel **Selección** aparecen todos los objetos visuales de la página. Haz doble clic en el nombre del gráfico de líneas y llámalo `Evolución`. Llama a la matriz `Detalle`. Así sabrás cuál es cuál.
 
-### Ejercicio 5.5.b · Crear los marcadores
+### 5.5.b · Crear los marcadores
 
 1. En el panel **Selección**, oculta `Detalle` con el icono del ojo. Se ve solo el gráfico.
 2. En el panel **Marcadores**, pulsa **Agregar**. Haz doble clic en el marcador creado y llámalo `Rutas - Evolución`.
@@ -177,7 +179,7 @@ Un **marcador** guarda cómo está una página en un momento dado: qué objetos 
 
 > Si más adelante cambias la página, déjala como la quieres y pulsa **...** > **Actualizar** en el marcador. Si no lo haces, el marcador sigue aplicando el estado antiguo.
 
-### Ejercicio 5.5.c · Los botones
+### 5.5.c · Los botones
 
 1. **Insertar > Botones > En blanco**.
 2. En el formato del botón, activa **Acción**. En **Tipo** elige **Marcador** y en **Marcador** elige `Rutas - Evolución`.
@@ -194,7 +196,7 @@ Un **marcador** guarda cómo está una página en un momento dado: qué objetos 
 
 El gráfico `Rutas` ordena las rutas por ventas. Pero una ruta puede vender mucho con poco margen, o tener pocos clientes muy grandes. Para verlo no hace falta un gráfico para cada cifra. Un **parámetro de campo** es una pequeña tabla con una lista de campos o medidas: el usuario elige uno en una segmentación y el gráfico cambia.
 
-### Ejercicio 5.6.a · Crear el parámetro de campo
+### 5.6.a · Crear el parámetro de campo
 
 1. En la cinta **Modelado**, elige **Nuevo parámetro > Campos**.
 2. En **Nombre**, escribe `Ver cifra`.
@@ -205,7 +207,7 @@ Power BI crea una tabla nueva, `Ver cifra`, y una segmentación con las tres med
 
 > Si en tu versión de Power BI Desktop no aparece **Nuevo parámetro > Campos**, revisa **Archivo > Opciones y configuración > Opciones > Características en versión preliminar** y activa **Parámetros de campo**.
 
-### Ejercicio 5.6.b · Usarlo en el gráfico de rutas
+### 5.6.b · Usarlo en el gráfico de rutas
 
 1. Selecciona el gráfico `Rutas`. Quita `Ventas` del **Eje X** y arrastra en su lugar el campo `Ver cifra` de la tabla `Ver cifra`.
 2. Ordena el gráfico por `Ver cifra`, de mayor a menor.
@@ -214,7 +216,7 @@ Power BI crea una tabla nueva, `Ver cifra`, y una segmentación con las tres med
 
 ¿La ruta que más vende es también la que más margen deja? ¿Y la que tiene más clientes?
 
-### Ejercicio 5.6.c · Cambiar los nombres que se ven
+### 5.6.c · Cambiar los nombres que se ven
 
 Selecciona la tabla `Ver cifra` en el panel **Datos**. En la barra de fórmulas verás algo parecido a esto:
 
@@ -244,7 +246,7 @@ Un **cálculo visual** es una fórmula DAX que vive dentro de un objeto visual, 
 
 Regla práctica: si el cálculo tiene sentido de negocio y lo vas a usar en más sitios, **medida**. Si es una forma de presentar lo que ya se ve en un gráfico (porcentaje del total, acumulado, media móvil), **cálculo visual**.
 
-### Ejercicio 5.7.a · Peso de cada ruta y acumulado
+### 5.7.a · Peso de cada ruta y acumulado
 
 1. En `Análisis de rutas`, a la derecha del gráfico `Rutas`, inserta una **Tabla** con `Ruta` y `Ventas`. Ordénala por `Ventas`, de mayor a menor, y ponle el título `Ranking de rutas`.
 2. Con la tabla seleccionada, pulsa **Nuevo cálculo visual** en la cinta **Inicio**. Se abre el modo de edición de cálculos visuales, con la tabla en grande y una barra de fórmulas.
@@ -268,7 +270,7 @@ Resultado: un análisis de Pareto. Lee la columna `% acumulado`: ¿cuántas ruta
 
 > Compáralo con el ejercicio 4.3.b. Añade a esta tabla la medida `% sobre total` que creaste allí: da 100 % en todas las rutas, porque `ALL ( DimProducto )` quita el filtro de producto, pero no el de ruta. Tendrías que crear otra medida con `ALL ( DimRuta )`. El cálculo visual, en cambio, funciona con cualquier campo que pongas en las filas. Quita `% sobre total` de la tabla cuando lo hayas visto.
 
-### Ejercicio 5.7.b · Media móvil en el gráfico de evolución
+### 5.7.b · Media móvil en el gráfico de evolución
 
 1. Pulsa el botón `Evolución` para ver el gráfico de líneas, selecciónalo y pulsa **Nuevo cálculo visual**.
 2. Escribe:
@@ -282,35 +284,21 @@ Resultado: un análisis de Pareto. Lee la columna `% acumulado`: ¿cuántas ruta
 
 > No hace falta escribir las fórmulas de memoria. En el modo de edición, el botón **fx** ofrece plantillas: total acumulado, media móvil, porcentaje del elemento primario, comparación con el anterior, etc.
 
-Guarda `Mi_Modelo_Ventas.pbix`.
-
 ---
 
 ## 5.8 Ejercicio final · Tu página de Análisis de producto
 
-Ahora te toca a ti. Vas a construir solo una página completa. No hay clics paso a paso: el enunciado te dice qué tiene que conseguir cada parte y te da pistas que te remiten a los apartados donde lo aprendiste. Cuando termines, la página debe responder a una pregunta: **¿qué productos y familias nos hacen ganar dinero, y cuáles solo nos hacen vender?**
+Ahora te toca a ti. Con lo que has visto en la página de rutas, vas a construir solo una página completa en tu `Mi_Modelo_Ventas.pbix`. No hay clics paso a paso: el enunciado te dice qué tiene que conseguir cada parte y te da pistas que te remiten a los apartados donde se explica. Cuando termines, la página debe responder a una pregunta: **¿qué productos y familias nos hacen ganar dinero, y cuáles solo nos hacen vender?**
 
-Así debería quedar (orientativo):
+Así debe quedar. Los círculos naranjas indican el paso del enunciado que construye cada parte:
 
-```
-+--------------------------------------------------------------+
-| Análisis de producto            [Ejercicio]  [Mes]           |
-+----------+----------+----------+----------+------------------+
-| Ventas   | % Margen | Cantidad | Nº prod. | [Ver cifra]      |
-+----------+----------+----------+----------+------------------+
-|  Ventas por familia (mapa de árbol)       | Top 10 productos |
-|                                           |                  |
-+-------------------------------------------+------------------+
-| [Mapa de productos] [Detalle]                                |
-|  Dispersión de productos  /  Matriz Familia > Producto       |
-+--------------------------------------------------------------+
-```
+![Así debe quedar la página Análisis de producto](infografias/19_analisis_producto.svg)
 
 ### Paso 1 · La página y los filtros
 
 1. Crea una página nueva llamada `Análisis de producto`.
 2. Arriba a la izquierda pon el título de la página. Tienes que encontrar tú cómo insertar un texto que no sea un objeto visual de datos.
-3. Añade las segmentaciones de `Ejercicio` y `Mes nombre`, sincronizadas con las otras páginas (5.4.a).
+3. Añade las segmentaciones de `Ejercicio` y `Mes nombre`, sincronizadas con las de `Inicio`: si eliges 2025 en una página, la otra también debe quedar en 2025. Pista: 5.4.a.
 
 ### Paso 2 · Los indicadores
 
@@ -327,8 +315,8 @@ Así debería quedar (orientativo):
 ### Paso 4 · Top 10 de productos, con cifra a elegir
 
 1. A la derecha, crea un gráfico de barras con los productos ordenados de mayor a menor.
-2. Debe mostrar **solo los 10 primeros**. Pista: lo hiciste con los clientes en la página de tooltip (5.4.b).
-3. El usuario debe poder elegir si el ranking se hace por `Ventas`, por `Margen` o por `Nº clientes`. No crees nada nuevo: el parámetro de campo del 5.6 es una tabla del modelo y sirve en cualquier página.
+2. Debe mostrar **solo los 10 primeros**. Pista: se hizo con los clientes en la página de tooltip de rutas (5.4.b).
+3. El usuario debe poder elegir si el ranking se hace por `Ventas`, por `Margen` o por `Nº clientes`. Para eso crea un parámetro de campo llamado `Ver cifra` con esas tres medidas (5.6), y haz que su segmentación solo deje elegir una opción cada vez.
 
 **Comprueba:** con `Margen`, el orden de los productos cambia. ¿El primero por ventas es también el primero por margen?
 
