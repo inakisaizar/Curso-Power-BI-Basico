@@ -1,6 +1,6 @@
-# 6. Publicar, compartir y el papel de la IA
+# 6. Publicar, compartir, Excel y el papel de la IA
 
-**En este capítulo:** cómo se publica un informe en Power BI Service, qué hace falta para compartirlo y mantenerlo actualizado, cómo conseguir que cada persona vea solo sus datos con la seguridad por filas, y cómo la inteligencia artificial puede consultar el modelo que has construido.
+**En este capítulo:** cómo se publica un informe en Power BI Service, qué hace falta para compartirlo y mantenerlo actualizado, cómo conseguir que cada persona vea solo sus datos con la seguridad por filas, todas las formas de trabajar con Power BI y Excel juntos, y cómo la inteligencia artificial puede consultar el modelo que has construido.
 
 ---
 
@@ -83,7 +83,181 @@ Desde Service también puedes usar **Probar como rol** para comprobar lo que ve 
 
 ---
 
-## 6.3 La IA consulta el modelo
+## 6.3 Power BI y Excel
+
+Power BI y Excel no compiten: se complementan. En casi todas las empresas los datos acaban, tarde o temprano, en un Excel. En este apartado verás las cinco formas en que se relacionan, de la más sencilla a la más completa:
+
+| Quiero... | Cómo | Apartado |
+|---|---|---|
+| Que Power BI lea un Excel sin puerta de enlace | Guardar el Excel en OneDrive o SharePoint y conectarse a él | 6.3.a |
+| Llevarme a Excel las cifras de un gráfico | **Exportar datos** desde el objeto visual | 6.3.b |
+| Analizar en Excel el modelo publicado, con tablas dinámicas | **Analizar en Excel** | 6.3.c |
+| Hacer un informe en Excel con celdas libres conectadas al modelo | Funciones de cubo y segmentaciones | 6.3.d |
+| Hacerlo todo en Excel, sin Power BI | Power Query y Power Pivot en Excel | 6.3.e |
+
+En clase lo verás como demostración.
+
+### 6.3.a · Conectar a un Excel guardado en OneDrive o SharePoint
+
+En el curso has conectado a Excel guardados en `C:\`. Funciona, pero en el apartado 6.1 viste el problema: una vez publicado, Power BI Service no ve tu ordenador y, para actualizar, hace falta una puerta de enlace. Si el Excel está en **OneDrive para la empresa** o en **SharePoint**, Service lo lee directamente desde la nube y la actualización programada funciona sin puerta de enlace.
+
+1. Guarda el Excel en OneDrive para la empresa o en una biblioteca de SharePoint.
+2. Ábrelo en **Excel de escritorio** y copia su dirección: **Archivo > Información > Copiar ruta de acceso**.
+3. En Power BI Desktop, **Inicio > Obtener datos > Web** y pega la dirección. Si termina en `?web=1`, borra esa parte.
+4. Cuando pida credenciales, elige **Cuenta de organización** e inicia sesión con tu cuenta de trabajo.
+5. A partir de aquí, el Navegador y Power Query funcionan exactamente igual que con un Excel local.
+
+> Si ya tienes un modelo conectado a un Excel local, no hace falta empezar de cero: en Power Query cambia el primer paso (**Origen**) de cada consulta para que apunte a la nueva dirección. Si usaste un parámetro con la ruta, basta con cambiar el parámetro.
+
+> Si tienes muchos archivos en una misma carpeta de SharePoint (por ejemplo, un Excel por mes), usa **Obtener datos > Carpeta de SharePoint** con la dirección del sitio. Es el equivalente en la nube de la conexión a carpeta del capítulo 2.
+
+### 6.3.b · Exportar los datos de un objeto visual
+
+La forma más directa de llevar cifras a Excel: los tres puntos (**...**) de cualquier objeto visual > **Exportar datos**.
+
+- En **Power BI Desktop** exporta un archivo `.csv` con los datos del objeto visual.
+- En **Power BI Service**, que es como lo usará casi todo el mundo, pregunta qué quieres exportar:
+
+| Opción | Qué obtienes | Cuándo usarla |
+|---|---|---|
+| **Datos con diseño actual** | Un `.xlsx` que respeta cómo se ve el objeto visual: filas y columnas de la matriz, formatos y totales | Para presentar o enviar la tabla tal cual |
+| **Datos resumidos** | Una tabla plana (`.xlsx` o `.csv`) con los campos y medidas del objeto visual, sin el diseño | Para seguir trabajando los datos en Excel: filtrar, ordenar, cruzar |
+| **Datos subyacentes** | Las filas de detalle que hay detrás de cada cifra | Solo si el modelo lo permite y tienes permiso; muchas veces está desactivado |
+
+Pruébalo con una matriz que tenga `Familia` en filas y `Mes nombre` en columnas: con **Datos con diseño actual** obtienes la misma matriz en Excel; con **Datos resumidos**, una tabla larga con una fila por familia y mes.
+
+> La exportación respeta los filtros y segmentaciones que tengas aplicados, y también la seguridad por filas del 6.2: cada persona exporta solo lo que puede ver. Tiene límites de filas y el administrador puede desactivarla. Es una foto fija: si los datos cambian, hay que volver a exportar.
+
+### 6.3.c · Analizar en Excel: Excel conectado al modelo publicado
+
+Exportar da una foto fija. **Analizar en Excel** da algo mucho más potente: un libro de Excel **conectado en vivo** al modelo semántico publicado. Trabajas con tablas dinámicas de Excel, pero los datos, las relaciones y las medidas son los del modelo que has construido en el curso.
+
+**Qué hace falta:**
+
+- Licencia **Power BI Pro** (o que el área de trabajo esté en una capacidad Premium o Fabric).
+- Acceso al área de trabajo donde está el modelo, con permiso de **compilación** sobre el modelo semántico. Los administradores, miembros y colaboradores lo tienen; a un visor hay que dárselo.
+- Excel de escritorio.
+
+**Cómo se hace:**
+
+1. En Power BI Service, abre el área de trabajo y, en los tres puntos (**...**) del modelo semántico, elige **Analizar en Excel**. También está en el informe: **Exportar > Analizar en Excel**.
+2. Power BI crea un libro de Excel conectado al modelo. Ábrelo en Excel de escritorio y, si lo pide, pulsa **Habilitar edición** y **Habilitar contenido**.
+3. Aparece una tabla dinámica vacía y, a la derecha, la lista de campos con las tablas y las medidas del modelo, organizadas en sus carpetas.
+4. Construye una tabla dinámica: `Familia` en filas, `Ejercicio` en columnas, `Ventas` y `% Margen` en valores.
+
+Fíjate en tres cosas:
+
+- **Las medidas son las del modelo.** `% Margen` sale bien calculado en cada celda y en los totales. Nadie tiene que volver a escribir la fórmula en Excel.
+- **La seguridad por filas también se aplica.** Si a esa persona le has asignado el rol `Ruta Igor`, en Excel solo verá las ventas de esa ruta.
+- **Los datos se actualizan solos.** Cuando el modelo se actualiza en Service, basta con **Datos > Actualizar todo** en Excel.
+
+> Desde Excel también se llega al mismo sitio sin pasar por Service: **Insertar > Tabla dinámica > De Power BI**, y eliges el modelo semántico.
+
+### 6.3.d · Informes en Excel con funciones de cubo y segmentaciones
+
+Una tabla dinámica impone su forma: filas, columnas y valores. Las **funciones de cubo** permiten llevar cada cifra del modelo a la celda que tú quieras, con el diseño que quieras, como en un informe de Excel hecho a mano. Las dos principales:
+
+- **MIEMBRO.CUBO** devuelve un elemento del modelo: un año, una familia, un mes.
+- **VALOR.CUBO** devuelve el valor de una medida para los elementos que le indiques.
+
+Y lo mejor: les puedes pasar **segmentaciones** y **escalas de tiempo**, de modo que todo el informe se filtre a la vez.
+
+**Paso 1 · Que Excel escriba las fórmulas por ti**
+
+Escribir estas fórmulas desde cero es propenso a errores. Lo más cómodo es que Excel las genere:
+
+1. En el libro de **Analizar en Excel**, crea una tabla dinámica con `Familia` en filas, `Ejercicio` en columnas y `Ventas` en valores.
+2. **Analizar tabla dinámica > Herramientas OLAP > Convertir en fórmulas**.
+3. La tabla dinámica desaparece y cada celda pasa a tener una fórmula. Por ejemplo:
+
+   ```
+   =MIEMBRO.CUBO("NombreDeLaConexión";"[DimProducto].[Familia].&[CERVEBEL]")
+   =VALOR.CUBO("NombreDeLaConexión";"[Measures].[Ventas]";$A5;B$4)
+   ```
+
+   El primer argumento es el nombre de la conexión con el modelo: cópialo tal cual de las fórmulas generadas. `$A5` y `B$4` son las celdas donde están la familia y el año.
+
+Ahora puedes mover esas celdas, borrar filas, intercalar textos o dar el formato que quieras: cada celda sigue conectada al modelo.
+
+**Paso 2 · Segmentaciones y escalas de tiempo**
+
+1. Crea en otra zona una tabla dinámica auxiliar cualquiera conectada al mismo modelo.
+2. Con ella seleccionada, **Analizar tabla dinámica > Insertar segmentación de datos** y elige `Familia`. Después, **Insertar escala de tiempo** y elige `Fecha`.
+3. Busca el nombre de cada una para usarlo en las fórmulas: clic derecho en la segmentación > **Configuración de segmentación de datos** > **Nombre que se va a usar en fórmulas**. Lo mismo con la escala de tiempo.
+4. Añade esos nombres como argumentos de VALOR.CUBO:
+
+   ```
+   =VALOR.CUBO("NombreDeLaConexión";"[Measures].[Ventas]";NombreSegmentación;NombreEscalaDeTiempo)
+   ```
+
+5. Elige una familia en la segmentación y un periodo en la escala de tiempo: todas las celdas que las incluyan se recalculan.
+
+Con este sistema puedes montar un pequeño cuadro de mando en Excel: una fila de indicadores (`Ventas`, `% Margen`, `Ventas AA`), cada uno con su VALOR.CUBO, y debajo una tabla hecha con MIEMBRO.CUBO y VALOR.CUBO, todo filtrado por las mismas segmentaciones.
+
+**Paso 3 · Un informe de varias hojas que se mueve a la vez**
+
+Si el informe tiene varias hojas, conviene que las segmentaciones se vean en todas y que muestren siempre la misma selección:
+
+1. Copia la segmentación (**Ctrl + C**) y pégala en las otras hojas (**Ctrl + V**). Las copias comparten la selección: lo que eliges en una hoja se refleja en las demás.
+2. Las fórmulas de cualquier hoja pueden usar el nombre de la segmentación, porque el nombre es del libro, no de la hoja.
+3. Si tienes tablas dinámicas en varias hojas, conéctalas a la misma segmentación: clic derecho en la segmentación > **Conexiones de informe** y marca las tablas dinámicas que debe filtrar.
+
+Resultado: un informe de Excel de varias hojas que se filtra entero, de forma coherente, igual que una página de Power BI con segmentaciones sincronizadas (5.4.a).
+
+> El libro sigue conectado al modelo publicado. Cuando el modelo se actualiza, **Datos > Actualizar todo** pone al día todas las hojas, sin copiar ni pegar datos.
+
+### 6.3.e · Todo en Excel: Power Query y Power Pivot
+
+Lo que has hecho en Power BI Desktop también se puede hacer dentro de Excel. No es casualidad: Power Query y el motor del modelo (Power Pivot en Excel) son las mismas piezas que usa Power BI.
+
+| En Power BI Desktop | En Excel |
+|---|---|
+| Power Query | **Datos > Obtener datos**: el mismo editor y el mismo lenguaje M |
+| El modelo: tablas, relaciones, tabla de fechas | **Power Pivot**: el modelo de datos del libro |
+| Medidas DAX | Medidas DAX en Power Pivot, con las mismas funciones |
+| Objetos visuales | Tablas y gráficos dinámicos, y funciones de cubo |
+
+**Paso 1 · Las consultas**
+
+1. En Excel, **Datos > Obtener datos > De un archivo > Desde un libro de Excel** y conecta con `BD_Ventas.xlsx`. Se abre el mismo editor de Power Query que conoces.
+2. Atajo: no hace falta repetir las transformaciones. En el Power Query de Power BI Desktop, selecciona las consultas en el panel de la izquierda, **Ctrl + C**, y pégalas con **Ctrl + V** en el panel de consultas del Power Query de Excel. Si las rutas de los archivos son las mismas, funcionan tal cual.
+3. Al terminar, **Inicio > Cerrar y cargar > Cerrar y cargar en…**. Elige **Solo crear conexión** y marca **Agregar estos datos al modelo de datos**. Así las tablas van al modelo, no a hojas de Excel, y no tienen el límite de filas de una hoja.
+
+**Paso 2 · El modelo en Power Pivot**
+
+1. Abre Power Pivot: **Datos > Herramientas de datos > Administrar modelo de datos** (o la pestaña **Power Pivot > Administrar**, si la tienes activada).
+2. **Vista de diagrama**: relaciona las tablas arrastrando cada clave de la tabla de hechos a su dimensión, igual que en la vista de modelo de Power BI.
+3. Selecciona `DimFecha` y márcala como tabla de fechas: **Diseño > Marcar como tabla de fechas**.
+
+**Paso 3 · Las medidas**
+
+1. En la pestaña **Power Pivot** de Excel, **Medidas > Nueva medida**, o escríbelas en el área de cálculo, debajo de cada tabla, en la vista de datos de Power Pivot.
+2. Crea `Ventas`, `Margen` y `% Margen` con las mismas fórmulas del capítulo 4. El DAX es el mismo.
+
+**Paso 4 · El informe**
+
+1. **Insertar > Tabla dinámica > Desde el modelo de datos de este libro**.
+2. Construye la misma tabla dinámica que en el 6.3.c. Las funciones de cubo y las segmentaciones del 6.3.d también funcionan sobre este modelo.
+
+> El camino también funciona al revés: un libro con Power Query y Power Pivot se puede llevar a Power BI con **Archivo > Importar > Libro de Power Query, Power Pivot o Power View** en Power BI Desktop. Las consultas, el modelo y las medidas pasan a Power BI.
+
+### 6.3.f · ¿Excel o Power BI?
+
+| | Todo en Excel | Power BI |
+|---|---|---|
+| Preparar datos (Power Query) | Sí | Sí |
+| Modelo y medidas DAX | Sí, con Power Pivot | Sí |
+| Visualización | Tablas y gráficos dinámicos | Objetos visuales interactivos, tooltips, marcadores, obtener detalles… |
+| Compartir | Enviar el archivo, con todos sus datos dentro | Publicar: cada persona abre el informe con sus permisos |
+| Seguridad por filas | No | Sí (6.2) |
+| Actualización automática | Manual, al abrir el libro | Programada en Service |
+| La IA consulta el modelo (6.4) | No | Sí |
+
+**Regla práctica:** si el análisis es para ti o para un equipo pequeño que ya vive en Excel, Excel con Power Pivot puede bastar. Si hay que compartirlo con más personas, controlar quién ve qué o actualizarlo cada día sin intervención, Power BI. Y lo más habitual en la práctica es la combinación: **el modelo en Power BI y Excel conectado a él** con Analizar en Excel. Una sola versión de los datos y de las medidas, y cada uno trabaja con la herramienta que prefiere.
+
+---
+
+## 6.4 La IA consulta el modelo
 
 ![Del dato a la respuesta](infografias/17_ciclo.svg)
 
@@ -113,7 +287,7 @@ Un modelo desordenado da respuestas desordenadas, aunque la IA sea muy buena. **
 
 ---
 
-## 6.4 Cierre
+## 6.5 Cierre
 
 Has recorrido el camino completo:
 
@@ -122,6 +296,6 @@ Has recorrido el camino completo:
 3. **Modelo:** relacionaste las tablas en estrella, añadiste un calendario y una segunda tabla de hechos.
 4. **DAX:** creaste medidas que responden a casi cualquier pregunta de negocio.
 5. **Informe:** construiste una página de inicio y una de detalle, con marcadores, parámetros de campo, tooltips y cálculos visuales.
-6. **Publicar e IA:** viste cómo se comparte el resultado, cómo cada persona ve solo sus datos y cómo la IA lo aprovecha.
+6. **Publicar, Excel e IA:** viste cómo se comparte el resultado, cómo cada persona ve solo sus datos, cómo se trabaja con Excel conectado al modelo y cómo la IA lo aprovecha.
 
 Si tuvieras que quedarte con una sola idea del curso: **dedica el tiempo a los datos y al modelo.** Los gráficos se hacen en minutos, y cada vez más los hará la IA por ti. Un buen modelo no lo hace nadie más que tú.
