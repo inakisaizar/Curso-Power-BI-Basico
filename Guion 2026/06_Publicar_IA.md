@@ -28,6 +28,22 @@ Que se publiquen por separado no es un detalle técnico: en Service se pueden cr
 
 En Service se puede programar una **actualización automática**: cada mañana, por ejemplo, Power BI vuelve a leer los orígenes y recalcula el modelo. Pero Service está en la nube y no ve los archivos de tu ordenador. Para leer orígenes locales (un Excel en `C:\`, una base de datos de la oficina) hace falta instalar una **puerta de enlace** (*gateway*), un pequeño programa que hace de puente entre tus datos y la nube. Si los archivos están en SharePoint o OneDrive, no hace falta.
 
+### Compartir en Microsoft Teams
+
+Muchas empresas ya trabajan en Teams. En lugar de mandar un enlace y pedir que la gente entre en Power BI, el informe puede vivir donde el equipo ya conversa: como una **pestaña de un canal**.
+
+1. En Teams, abre el canal del equipo (por ejemplo, «Comercial») y pulsa **+** (**Agregar una pestaña**) en la parte superior.
+2. Elige la aplicación **Power BI**.
+3. Selecciona el informe publicado y pulsa **Guardar**.
+4. El informe aparece como una pestaña más del canal, con su nombre y la fecha de la última actualización. Se usa igual que en Service: segmentaciones, filtros, obtener detalles, marcadores…
+
+Otras dos formas rápidas:
+
+- **Pegar el enlace** del informe en un chat o una conversación del canal: Teams lo convierte en una tarjeta con vista previa.
+- Desde el informe en Service, el botón **Chatear en Teams** comparte el informe, o el objeto visual que elijas, en un chat o un canal.
+
+> **Importante:** poner el informe en una pestaña **no da permiso** para verlo. Cada persona necesita acceso al informe en Power BI (estar en el área de trabajo o que se lo hayan compartido) y la licencia correspondiente (6.1). Si no lo tiene, en la pestaña verá un mensaje de que el contenido no está disponible. Y la seguridad por filas (6.2) se sigue aplicando: en la misma pestaña, cada comercial ve solo su ruta.
+
 En clase lo verás como demostración.
 
 ---
@@ -267,6 +283,40 @@ Al principio del curso dijimos que cada vez más la inteligencia artificial cons
 - **Asistentes de IA conectados al modelo.** Asistentes como Claude pueden conectarse a un modelo de Power BI a través de conectores (servidores MCP), tanto en Power BI Desktop como en Fabric. El asistente lee las tablas, las relaciones, las medidas y sus descripciones, escribe las consultas DAX necesarias y puede devolverte la respuesta, una tabla o un gráfico hecho al momento.
 
 En clase verás una demostración: una pregunta escrita en lenguaje normal («¿qué familias han crecido más en 2025 frente a 2024, comparando de enero a septiembre?») y cómo el asistente la responde consultando el modelo que has construido en este curso.
+
+### Un paso más: la IA construye la aplicación (versión preliminar)
+
+Microsoft acaba de presentar **Power BI Desktop for Apps**, en versión preliminar. Es un adelanto de hacia dónde va todo: te conectas a un modelo semántico publicado, **describes en un chat lo que quieres** y un agente de IA construye una aplicación interactiva con los datos y las medidas del modelo. Después la puedes retocar pidiéndoselo en el chat o editándola a mano, y publicarla en un área de trabajo.
+
+Lo que conviene saber:
+
+- **Produce una aplicación de Fabric, no un informe de Power BI.** No convierte las páginas ni los objetos visuales de un informe existente: parte del modelo.
+- **No crea ni modifica el modelo.** Usa las tablas, relaciones y medidas que ya tiene. Por eso, otra vez, un modelo claro da mejores resultados.
+- **Requisitos** (en el momento de escribir esto): Power BI Desktop de noviembre de 2026 o posterior, Windows 11, una cuenta de Power BI con acceso al modelo (permiso de compilación) y **una cuenta de GitHub con licencia de GitHub Copilot**, que es el motor de IA que usa. El modelo tiene que estar **publicado en Service**; no funciona con un modelo abierto solo en Desktop. Para publicar la aplicación hace falta un área de trabajo con capacidad de Fabric.
+- **Cómo se activa:** en Power BI Desktop, en la configuración, **Características en versión preliminar** > **Power BI Desktop for Apps**. Después se abre desde la pantalla de inicio o, con un informe abierto, desde la pestaña **Inicio**.
+- **Es una versión preliminar:** los nombres, los requisitos y el funcionamiento pueden cambiar, y tarda unos minutos en construir la aplicación.
+
+La clave está en **cómo se le pide**. Una petición vaga («hazme un informe de ventas») da un resultado genérico. Una petición concreta, que diga para quién es, qué preguntas debe responder y con qué medidas del modelo, da algo útil a la primera. Por ejemplo:
+
+```
+Crea una aplicación de análisis de ventas para la dirección comercial de una
+distribuidora de bebidas y alimentación. Usa solo las medidas que ya existen
+en el modelo; no inventes cálculos nuevos.
+
+Una sola página, con:
+1. Arriba, cuatro indicadores: Ventas, LY Ventas (ventas del año anterior),
+   Ventas YoY% (variación) y Nº Clientes.
+2. Un gráfico de líneas con Ventas y LY Ventas por mes.
+3. Un ranking de las 10 rutas (DimRuta[Ruta]) con más Ventas.
+4. Un ranking de las 10 familias (DimProducto[Familia]) con más Ventas.
+
+Filtros: Ejercicio y Mes (de DimFecha), y Ruta.
+Textos en castellano, diseño sobrio, cifras en euros sin decimales.
+```
+
+> Fíjate en lo que hace este mensaje: dice para quién es, limita el alcance a una página (cuanto más pides, más tarda), nombra las medidas y columnas exactas del modelo y prohíbe inventar cálculos. Es lo mismo que le pedirías a una persona que no conoce tu empresa.
+
+Sea cual sea la herramienta, la idea es la misma que en toda esta sección: **la IA trabaja sobre el modelo**. Las tablas bien relacionadas, los nombres de negocio y las medidas con descripción que has hecho en el curso son lo que permite que la IA construya algo correcto.
 
 ### Por qué todo lo anterior importa más que nunca
 
